@@ -48,5 +48,41 @@ export const GUIAS = [
 <p>Para el currículum, para entrevistas y como prueba de tu experiencia. Si lo quieres para créditos de la universidad o una beca, comprueba antes las condiciones de esa convocatoria.</p>
 <h2>Cómo encontrarlos</h2>
 <p>En Ancla, activa el filtro «Certificado de horas».</p>`
+  },
+  {
+    slug: 'voluntariado-creditos-universidad-madrid',
+    corto: 'Créditos en la universidad',
+    h1: 'Voluntariado que te da créditos en la universidad',
+    titulo: 'Créditos por voluntariado en la UAM, UC3M y Complutense | Ancla',
+    descripcion: 'Cuántas horas de voluntariado hacen falta para reconocer créditos ECTS en la Autónoma, la Carlos III y la Complutense, y qué pedir antes de empezar.',
+    fecha: '2026-12-29',
+    html: `<p>Si estudias un grado, tu voluntariado puede contar como créditos. Cada universidad pone sus condiciones, así que mira la tuya <strong>antes de empezar</strong>.</p>
+<h2>Autónoma de Madrid (UAM)</h2>
+<ul><li>Hasta 6 ECTS: 75 horas son 3, 100 son 4, 125 son 5 y 150 son 6.</li><li>Piden, entre otras cosas, un curso en línea, formación en voluntariado y certificado y carta de la entidad.</li></ul>
+<p><a href="https://www.uam.es/uam/en/oficinasolidaria/voluntariado/reconocimiento-acciones-voluntariado-externo" target="_blank" rel="noopener">Condiciones en la web de la UAM</a></p>
+<h2>Carlos III (UC3M)</h2>
+<ul><li>Al menos 25 horas en el curso, por 1 crédito optativo al año.</li><li>Envía el plan de la actividad para que lo aprueben antes de empezar.</li><li>Al terminar, la acreditación de la entidad y una memoria de unas 5 páginas.</li></ul>
+<p><a href="https://www.uc3m.es/actividades/voluntariado/externo" target="_blank" rel="noopener">Condiciones en la web de la UC3M</a></p>
+<h2>Complutense (UCM)</h2>
+<p>Los estudiantes de grado pueden obtener créditos optativos por voluntariado, también en entidades sin ánimo de lucro de fuera de la universidad. Las horas y los pasos consúltalos con el Voluntariado Complutense.</p>
+<p><a href="https://www.ucm.es/voluntariado/acreditacion-y-reconocimiento" target="_blank" rel="noopener">Acreditación y reconocimiento en la UCM</a></p>
+<h2>Antes de apuntarte, pregunta a la entidad</h2>
+<ul><li>Si firma un certificado con actividades y horas.</li><li>Si puede rellenar lo que pida tu universidad.</li></ul>
+<p>Datos consultados en las webs de cada universidad el 29 de diciembre de 2026. Pueden cambiar.</p>`
+  },
+  {
+    slug: 'voluntariado-fin-de-semana-madrid',
+    corto: 'Fines de semana',
+    h1: 'Voluntariado en fin de semana en Madrid',
+    titulo: 'Voluntariado en fin de semana en Madrid para jóvenes | Ancla',
+    descripcion: 'Dónde hacer voluntariado los sábados y domingos en Madrid si estudias o trabajas entre semana: actividades puntuales y habituales.',
+    fecha: '2026-12-29',
+    html: `<p>Si entre semana no llegas, hay voluntariado que se hace en sábado o domingo.</p>
+<h2>Puntual o habitual</h2>
+<ul><li><strong>Puntual:</strong> vas cuando puedes, por turnos o actividades sueltas. Bueno para probar.</li><li><strong>Habitual:</strong> te comprometes a unos turnos al mes. Conoces mejor a la gente y es más fácil que te certifiquen horas.</li></ul>
+<h2>Dónde mirar</h2>
+<p>En la <a href="/#oportunidades">lista de oportunidades</a>, activa el filtro «Fin de semana».</p>
+<h2>Antes de ir</h2>
+<ul><li>Confirma el turno: no todas las entidades abren los dos días.</li><li>Pregunta la edad mínima y si piden una formación previa.</li><li>Si no puedes ir, avisa.</li></ul>`
   }
 ];
