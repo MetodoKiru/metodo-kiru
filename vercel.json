@@ -55,6 +55,16 @@
       "source": "/ancla/:path*",
       "destination": "https://ancla.metodokiru.es",
       "permanent": false
+    },
+    {
+      "source": "/voluntariado",
+      "destination": "https://ancla.metodokiru.es/",
+      "permanent": true
+    },
+    {
+      "source": "/voluntariado.html",
+      "destination": "https://ancla.metodokiru.es/",
+      "permanent": true
     }
   ]
 }
