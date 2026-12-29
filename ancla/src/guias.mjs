@@ -84,5 +84,21 @@ export const GUIAS = [
 <p>En la <a href="/#oportunidades">lista de oportunidades</a>, activa el filtro «Fin de semana».</p>
 <h2>Antes de ir</h2>
 <ul><li>Confirma el turno: no todas las entidades abren los dos días.</li><li>Pregunta la edad mínima y si piden una formación previa.</li><li>Si no puedes ir, avisa.</li></ul>`
+  },
+  {
+    slug: 'certificado-delitos-sexuales-voluntariado',
+    corto: 'Certificado de delitos sexuales',
+    h1: 'El certificado de delitos sexuales para hacer voluntariado',
+    titulo: 'Certificado de delitos sexuales para voluntariado: cómo pedirlo | Ancla',
+    descripcion: 'Cuándo te piden el certificado negativo de delitos de naturaleza sexual para hacer voluntariado, cuánto cuesta y dónde se pide.',
+    fecha: '2026-12-29',
+    html: `<p>Si en tu voluntariado vas a tratar de forma habitual con menores, la entidad te lo pedirá. Es gratuito.</p>
+<h2>Qué es</h2>
+<p>Un documento del Ministerio de Justicia que acredita que no tienes condenas por delitos de naturaleza sexual. No es el certificado de antecedentes penales completo.</p>
+<h2>Dónde se pide</h2>
+<p>Se puede solicitar por internet, en persona o por correo. Hazlo solo en la web oficial: algunas páginas de terceros cobran por tramitarlo.</p>
+<p><a href="https://www.mjusticia.gob.es/ciudadania/tramites/solicitud-certificado-delitos-naturaleza-sexual" target="_blank" rel="noopener">Solicitarlo en el Ministerio de Justicia</a></p>
+<h2>Antes de pedirlo</h2>
+<ul><li>Pregunta a la entidad si lo necesitas y cómo quiere que se lo entregues.</li><li>Pídelo con tiempo, antes de tu primer día.</li><li>Si eres menor, pregunta a la entidad qué te pide a ti y qué autorización necesita de tu familia.</li></ul>`
   }
 ];
