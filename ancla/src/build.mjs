@@ -22,7 +22,7 @@ const HOY = new Date().toISOString().slice(0, 10);
 const css = fs.readFileSync(path.join(RAIZ, 'src/estilos.css'), 'utf8').replace(/\n/g, '');
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
-export const LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#12606a"/><g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="8" r="2.6"/><path d="M16 10.6V25"/><path d="M11.5 14h9"/><path d="M8 18.5c.6 4 3.9 6.5 8 6.5s7.4-2.5 8-6.5"/><path d="M6.6 20.3 8 18.5l2 1.2M25.4 20.3 24 18.5l-2 1.2"/></g></svg>';
+export const LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#17808a"/><g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="8" r="2.6"/><path d="M16 10.6V25"/><path d="M11.5 14h9"/><path d="M8 18.5c.6 4 3.9 6.5 8 6.5s7.4-2.5 8-6.5"/><path d="M6.6 20.3 8 18.5l2 1.2M25.4 20.3 24 18.5l-2 1.2"/></g></svg>';
 
 // ---------------- Datos ----------------
 async function leerHoja() {
@@ -60,6 +60,9 @@ async function cargarFichas() {
 }
 
 // ---------------- Plantilla ----------------
+// Los bloques entran al hacer scroll. Sin JavaScript todo se ve igual.
+const REVELAR = `if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('oculto');o.unobserve(e.target)}})},{rootMargin:'0px 0px -40px'});document.querySelectorAll('.seccion h2,.ficha,.causa,.paso,.cta,details').forEach(function(x){if(x.getBoundingClientRect().top>innerHeight){x.classList.add('revela','oculto');o.observe(x)}})}`;
+
 const MENU = [['/', 'Oportunidades'], ['/causas', 'Causas'], ['/guias', 'Guías'], ['/entidades', 'Para entidades']];
 
 function pagina({ ruta, titulo, descripcion, cuerpo, jsonld = [], indexar = true, script = '' }) {
@@ -74,7 +77,7 @@ function pagina({ ruta, titulo, descripcion, cuerpo, jsonld = [], indexar = true
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(descripcion)}">
 ${indexar ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content="noindex">'}
-<meta name="theme-color" content="#0f2e35">
+<meta name="theme-color" content="#17484f">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -105,7 +108,7 @@ ${cuerpo}
 <div><a class="logo" href="/" aria-label="Ancla, inicio">${LOGO}ancla</a><p>Voluntariado para jóvenes en Madrid. Gratis, sin registro.</p></div>
 <div><a href="/causas">Causas</a><a href="/guias">Guías</a><a href="/entidades">Para entidades</a><a href="/sobre">Sobre Ancla</a><a href="/privacidad">Privacidad</a></div>
 </div></footer>
-<script>document.querySelector('.menu-btn').addEventListener('click',function(){var m=document.getElementById('menu');var a=m.classList.toggle('abierto');this.setAttribute('aria-expanded',a)});${script}</script>
+<script>document.querySelector('.menu-btn').addEventListener('click',function(){var m=document.getElementById('menu');var a=m.classList.toggle('abierto');this.setAttribute('aria-expanded',a)});${REVELAR}${script}</script>
 </body>
 </html>`;
 }
@@ -174,15 +177,18 @@ const PREGUNTAS = [
 ];
 
 // ---------------- Páginas ----------------
+const CINTA = ['Sin experiencia', 'Fines de semana', 'Certificado de horas', 'Ocio inclusivo', 'Acompañar', 'Pozuelo', 'Alcobendas', 'Madrid'].map(t => `<span>${t}</span>`).join('');
 function inicio(fichas) {
   const abiertas = fichas.filter(f => f.estado !== 'completa').length;
   const causas = CAUSAS.map(c => [c, fichas.filter(f => f.causas.includes(c.slug)).length]).filter(([, n]) => n);
   const cuerpo = `<section class="portada"><div class="envoltura">
-<h1>Voluntariado para jóvenes en Madrid</h1>
+<h1 class="sube">Voluntariado para jóvenes en Madrid</h1>
+<p class="gira" aria-label="Ayuda cerca de casa, en fin de semana, sin experiencia o a tu ritmo"><span aria-hidden="true">Ayuda cerca de casa</span><span aria-hidden="true">Ayuda en fin de semana</span><span aria-hidden="true">Ayuda sin experiencia</span><span aria-hidden="true">Ayuda a tu ritmo</span><span aria-hidden="true">Ayuda y aprende</span><span aria-hidden="true">Ayuda cerca de casa</span></p>
 <p class="sub">Encuentra dónde ayudar cerca de ti, con tu horario y aunque no tengas experiencia. Gratis y sin registrarte.</p>
 <div class="botones"><a class="boton principal" href="#oportunidades">Ver oportunidades</a><a class="boton claro" href="/entidades">Soy una entidad</a></div>
 <div class="datos"><div><strong>${abiertas}</strong>abiertas ahora</div><div><strong>${causas.length}</strong>causas</div><div><strong>0 €</strong>siempre</div></div>
 </div></section>
+<div class="cinta" aria-hidden="true"><div>${CINTA}${CINTA}</div></div>
 <section class="seccion" id="oportunidades"><div class="envoltura">
 <h2>Oportunidades</h2>
 ${bloqueLista(fichas)}
