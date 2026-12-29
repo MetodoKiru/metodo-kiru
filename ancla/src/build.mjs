@@ -146,7 +146,7 @@ ${etiquetas(f)}
 </a>`;
 }
 
-const FILTRO_JS = `(function(){var l=document.querySelector('.lista');if(!l)return;var c=[].slice.call(l.querySelectorAll('.ficha')),n=document.getElementById('cuenta'),v=document.getElementById('vacio'),sc=document.getElementById('f-causa'),sz=document.getElementById('f-zona'),ch=[].slice.call(document.querySelectorAll('.chip'));function ap(){var k=0;c.forEach(function(x){var ok=(!sc||!sc.value||x.dataset.causas.split(' ').indexOf(sc.value)>-1)&&(!sz||!sz.value||x.dataset.zona===sz.value)&&ch.every(function(b){return b.getAttribute('aria-pressed')!=='true'||x.dataset[b.dataset.f]==='1'});x.hidden=!ok;if(ok)k++});n.textContent=k+(k===1?' oportunidad':' oportunidades');v.classList.toggle('visible',k===0)}ch.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');ap()})});[sc,sz].forEach(function(s){s&&s.addEventListener('change',ap)});ap()})();`;
+const FILTRO_JS = `(function(){var l=document.querySelector('.lista');if(!l)return;var n=document.getElementById('cuenta'),v=document.getElementById('vacio'),sc=document.getElementById('f-causa'),sz=document.getElementById('f-zona'),ch=[].slice.call(document.querySelectorAll('.chip'));function ap(){var k=0;[].slice.call(l.querySelectorAll('.ficha')).forEach(function(x){var ok=(!sc||!sc.value||x.dataset.causas.split(' ').indexOf(sc.value)>-1)&&(!sz||!sz.value||x.dataset.zona===sz.value)&&ch.every(function(b){return b.getAttribute('aria-pressed')!=='true'||x.dataset[b.dataset.f]==='1'});x.hidden=!ok;if(ok)k++});n.textContent=k+(k===1?' oportunidad':' oportunidades');v.classList.toggle('visible',k===0)}ch.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');ap()})});[sc,sz].forEach(function(s){s&&s.addEventListener('change',ap)});window.anclaFiltrar=ap;ap()})();`;
 
 function bloqueLista(fichas, { conCausa = true } = {}) {
   const zonas = [...new Map(fichas.map(f => [slugify(f.localidad), f.localidad])).entries()].sort((a, b) => a[1].localeCompare(b[1], 'es'));
@@ -207,7 +207,7 @@ ${PREGUNTAS.map(([p, r]) => `<details><summary>${esc(p)}</summary><p>${esc(r)}</
   return pagina({
     ruta: '/', titulo: 'Voluntariado para jóvenes en Madrid | Ancla',
     descripcion: 'Voluntariado para jóvenes en Madrid: sin experiencia, en fin de semana, con certificado de horas y para menores de 18. Gratis y sin registro.',
-    cuerpo, script: FILTRO_JS,
+    cuerpo: cuerpo + `<script type="module">import{anadirNuevas}from'/js/nuevas.mjs';anadirNuevas(${JSON.stringify(API)},${JSON.stringify(fichas.map(f => f.jotform).filter(Boolean))})</script>`, script: FILTRO_JS,
     jsonld: [
       { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Ancla', url: SITE + '/', inLanguage: 'es-ES', description: 'Directorio de voluntariado para jóvenes en Madrid.' },
       { '@context': 'https://schema.org', '@type': 'Organization', name: 'Ancla', url: SITE + '/', logo: SITE + '/apple-touch-icon.png' },
@@ -334,7 +334,7 @@ function sobre() {
 function privacidad() {
   const contacto = CONTACTO ? `escribid a <a href="mailto:${esc(CONTACTO)}">${esc(CONTACTO)}</a>` : 'usad el formulario de entidades indicando vuestra petición';
   const cuerpo = `<section class="seccion"><div class="envoltura texto"><h1>Privacidad</h1>
-<p><strong>Quien busca voluntariado.</strong> Esta web no usa cookies, no tiene analítica y no te pide datos. Al pulsar un botón de una ficha sales a la web de la entidad, que tiene su propia política.</p>
+<p><strong>Quien busca voluntariado.</strong> Esta web no usa cookies, no tiene analítica y no te pide datos. La portada consulta la hoja de Google de Ancla para mostrar las fichas recién publicadas. Al pulsar un botón de una ficha sales a la web de la entidad, que tiene su propia política.</p>
 <p><strong>Entidades.</strong> El formulario para publicar una oportunidad está en Jotform y las respuestas se guardan en una hoja de Google. El correo y la persona de contacto se usan solo para verificar la ficha; no se publican ni se ceden. Podéis pedir que se borren en cualquier momento.</p>
 <p><strong>Menores.</strong> Ancla no recoge datos de menores de edad.</p>
 <p><strong>Responsable.</strong> María Sofía Muñoz Torres, Pozuelo de Alarcón (Madrid). Para ejercer vuestros derechos de acceso, rectificación o supresión, ${contacto}.</p>
@@ -359,6 +359,9 @@ async function main() {
   fs.rmSync(SALIDA, { recursive: true, force: true });
   fs.cpSync(path.join(RAIZ, 'static'), SALIDA, { recursive: true });
   const fichas = await cargarFichas();
+  // Para que una ficha recién marcada «Publicar» salga sin volver a desplegar.
+  fs.mkdirSync(path.join(SALIDA, 'js'), { recursive: true });
+  for (const n of ['fichas.mjs', 'causas.mjs', 'nuevas.mjs']) fs.copyFileSync(path.join(RAIZ, 'src', n), path.join(SALIDA, 'js', n));
   const urls = [];
   const pon = (ruta, html, prioridad = '0.6') => { escribir(ruta, html); urls.push([ruta, prioridad]); };
 
