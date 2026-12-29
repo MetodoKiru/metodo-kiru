@@ -233,6 +233,82 @@
         }
       ],
       "fuente": "Información pública de la web de la Fundación Animal Rescue."
+    },
+    {
+      "certificado": "Por confirmar con la entidad.",
+      "daCertificado": false,
+      "estado": "abierta",
+      "actualizada": "2026-12-29",
+      "sinAcuerdo": true,
+      "sinExperiencia": false,
+      "puntual": false,
+      "dias": [
+        "flexible"
+      ],
+      "slug": "voluntarios-por-madrid-ayuntamiento",
+      "nombre": "Voluntarios por Madrid",
+      "titulo": "Voluntariado municipal desde los 16 años",
+      "localidad": "Madrid",
+      "causas": [
+        "inclusion-social",
+        "medio-ambiente",
+        "animales"
+      ],
+      "resumen": "El programa de voluntariado del Ayuntamiento de Madrid: proyectos sociales, culturales, medioambientales, deportivos y con animales.",
+      "entidad": "Programa municipal de voluntariado del Ayuntamiento de Madrid.",
+      "horario": "Depende del proyecto que elijas.",
+      "experiencia": "Consulta lo que pide cada proyecto.",
+      "compromiso": "Depende del proyecto.",
+      "edadMinima": 16,
+      "requisitos": "Tener 16 años o más. Si eres menor, necesitas la autorización de tu padre, madre o tutor y te citan a una entrevista.",
+      "enlaces": [
+        {
+          "texto": "Ver cómo apuntarme",
+          "url": "https://voluntariospormadrid.madrid.es/volun/volunteers",
+          "principal": true
+        },
+        {
+          "texto": "Condiciones",
+          "url": "https://voluntariospormadrid.madrid.es/volun/conditions"
+        }
+      ],
+      "fuente": "Información pública del portal Voluntarios por Madrid."
+    },
+    {
+      "certificado": "Por confirmar con la entidad.",
+      "daCertificado": false,
+      "estado": "abierta",
+      "actualizada": "2026-12-29",
+      "sinAcuerdo": true,
+      "sinExperiencia": false,
+      "puntual": false,
+      "dias": [
+        "flexible"
+      ],
+      "slug": "solidarios-para-el-desarrollo-voluntariado-madrid",
+      "nombre": "Solidarios para el Desarrollo",
+      "titulo": "Acompañar a mayores y a personas sin hogar",
+      "localidad": "Madrid",
+      "causas": [
+        "mayores",
+        "inclusion-social",
+        "salud"
+      ],
+      "resumen": "Voluntariado con personas mayores, personas sin hogar, en prisiones o en salud mental.",
+      "entidad": "Asociación con programas de voluntariado en Madrid, Sevilla, Granada y Murcia.",
+      "horario": "Se acuerda según el programa. El primer paso es una reunión informativa.",
+      "experiencia": "Hay entrevista, formación y un curso de iniciación.",
+      "compromiso": "Consulta con la entidad.",
+      "edadMinima": null,
+      "requisitos": "Ir a la reunión informativa y hacer la entrevista y la formación. Su web no indica edad mínima: confírmala con la entidad.",
+      "enlaces": [
+        {
+          "texto": "Ver cómo apuntarme",
+          "url": "https://www.solidarios.org.es/colabora/quiero-ser-voluntario",
+          "principal": true
+        }
+      ],
+      "fuente": "Información pública de la web de Solidarios."
     }
   ]
 }
