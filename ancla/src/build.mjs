@@ -78,6 +78,7 @@ function pagina({ ruta, titulo, descripcion, cuerpo, jsonld = [], indexar = true
 <meta name="description" content="${esc(descripcion)}">
 ${indexar ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content="noindex">'}
 <meta name="theme-color" content="#17484f">
+${ruta === '/' ? '<meta name="google-site-verification" content="_z6owtNnkpHBT8ZhW5IGTlzQLJs2ZdkM8Le7rDQRnvU">\n<meta name="msvalidate.01" content="3A70CBE0A2F73AFBE46EDE93B057E874">' : ''}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
