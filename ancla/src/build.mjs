@@ -333,7 +333,7 @@ function sobre() {
   const cuerpo = `<section class="seccion"><div class="envoltura texto"><h1>Sobre Ancla</h1>
 <p>Ancla es un directorio gratuito de voluntariado para jóvenes en Madrid. Nace de una idea sencilla: muchos jóvenes quieren ayudar y no saben por dónde empezar, y muchas entidades necesitan manos y no llegan a ellos.</p>
 <p>Cada ficha la envía la propia entidad o se escribe con su información pública, y se revisa antes de publicarla. Ancla no cobra, no pide registrarse y no guarda datos de quien busca voluntariado.</p>
-<p>Lo impulsa Sofía Muñoz, estudiante de la Universidad Complutense de Madrid.</p>
+<p>Lo impulsa Sofía Muñoz, estudiante de la Universidad Complutense de Madrid. También hace <a href="https://metodokiru.es/">Método Kiru</a>, mentoría educativa a domicilio, y <a href="https://nucleopau.es/">Núcleo</a>, una web gratuita para preparar la sintaxis de la PAU.</p>
 <h2>Cómo elegimos lo que sale</h2>
 <ul><li>Solo voluntariado no remunerado.</li><li>Nunca publicamos el correo ni el teléfono de una entidad desde el formulario.</li><li>Mostramos la edad mínima y si piden el certificado negativo de delitos sexuales.</li></ul>
 </div></section>`;
