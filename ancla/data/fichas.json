@@ -94,6 +94,145 @@
       "estadoTexto": "Plazas completas para el curso 2026-2027. Pregunta si abren nueva convocatoria.",
       "fuente": "Información comunicada por la asociación.",
       "actualizada": "2026-11-15"
+    },
+    {
+      "certificado": "Por confirmar con la entidad.",
+      "daCertificado": false,
+      "estado": "abierta",
+      "actualizada": "2026-12-29",
+      "slug": "banco-de-alimentos-madrid-voluntariado-ocasional",
+      "nombre": "Banco de Alimentos de Madrid",
+      "titulo": "Voluntariado ocasional en turnos de 4 horas",
+      "localidad": "Madrid",
+      "causas": [
+        "inclusion-social"
+      ],
+      "resumen": "Echa una mano en tareas puntuales del Banco de Alimentos, entre semana, en fin de semana o en vacaciones.",
+      "entidad": "Fundación que recoge alimentos y los reparte a entidades que atienden a personas necesitadas.",
+      "horario": "Turnos de 4 horas. Al inscribirte eliges mañanas o tardes, entre semana o en fin de semana.",
+      "dias": [
+        "entresemana",
+        "findesemana",
+        "flexible"
+      ],
+      "experiencia": "Consulta con la entidad.",
+      "sinExperiencia": false,
+      "compromiso": "Puntual, según las necesidades.",
+      "puntual": true,
+      "edadMinima": null,
+      "requisitos": "Rellenar su formulario de inscripción. Su web no indica edad mínima: si eres menor, pregunta antes de apuntarte.",
+      "enlaces": [
+        {
+          "texto": "Apuntarme",
+          "url": "https://donar.bamadrid.org/inscripcion-voluntariado-ocasional",
+          "principal": true
+        },
+        {
+          "texto": "Conocer la entidad",
+          "url": "https://bamadrid.org/ayudanos/haz-voluntariado/"
+        }
+      ],
+      "fuente": "Información pública de la web del Banco de Alimentos de Madrid."
+    },
+    {
+      "certificado": "Por confirmar con la entidad.",
+      "daCertificado": false,
+      "estado": "abierta",
+      "actualizada": "2026-12-29",
+      "slug": "grandes-amigos-acompanamiento-personas-mayores",
+      "nombre": "Grandes Amigos",
+      "titulo": "Acompañar a una persona mayor que está sola",
+      "localidad": "Madrid",
+      "causas": [
+        "mayores"
+      ],
+      "resumen": "Visita a una persona mayor en su casa o residencia, o acompáñala por teléfono, videollamada o carta.",
+      "entidad": "Organización que combate la soledad de las personas mayores. Actúa en Madrid ciudad y en Móstoles, Torrejón de Ardoz y San Fernando de Henares.",
+      "horario": "El día que acordéis, al menos 2 horas a la semana.",
+      "dias": [
+        "flexible"
+      ],
+      "experiencia": "Hay una entrevista y formación inicial.",
+      "sinExperiencia": false,
+      "compromiso": "Recomiendan poder mantenerlo al menos seis meses. Hay opciones más flexibles.",
+      "puntual": false,
+      "edadMinima": null,
+      "requisitos": "Inscripción y entrevista. Su web no indica edad mínima: confírmala con la entidad.",
+      "enlaces": [
+        {
+          "texto": "Ver su voluntariado",
+          "url": "https://grandesamigos.org/haz-voluntariado/",
+          "principal": true
+        }
+      ],
+      "fuente": "Información pública de la web de Grandes Amigos."
+    },
+    {
+      "certificado": "Por confirmar con la entidad.",
+      "daCertificado": false,
+      "estado": "abierta",
+      "actualizada": "2026-12-29",
+      "slug": "anaa-voluntariado-protectora-animales-madrid",
+      "nombre": "ANAA",
+      "titulo": "Ayudar en una protectora de animales",
+      "localidad": "Madrid",
+      "causas": [
+        "animales"
+      ],
+      "resumen": "Limpieza, cuidado de los animales, adopciones, eventos o transporte en una asociación de animales abandonados.",
+      "entidad": "Asociación de ayuda a animales abandonados con centro de adopción en Madrid.",
+      "horario": "El equipo trabaja los sábados en el centro de adopción. Al inscribirte puedes indicar sábados, domingos o entre semana.",
+      "dias": [
+        "findesemana",
+        "entresemana"
+      ],
+      "experiencia": "Antes de empezar asistes a una jornada para conocer ANAA.",
+      "sinExperiencia": false,
+      "compromiso": "Consulta con la entidad. Algunas tareas exigen esfuerzo físico.",
+      "puntual": false,
+      "edadMinima": 16,
+      "requisitos": "Tener 18 años, o 16 con autorización. Vivir en Madrid, Guadalajara o alrededores y poder desplazarte al centro.",
+      "enlaces": [
+        {
+          "texto": "Ver cómo apuntarme",
+          "url": "https://www.anaaweb.org/hazte-voluntario",
+          "principal": true
+        }
+      ],
+      "fuente": "Información pública de la web de ANAA."
+    },
+    {
+      "certificado": "Por confirmar con la entidad.",
+      "daCertificado": false,
+      "estado": "abierta",
+      "actualizada": "2026-12-29",
+      "slug": "fundacion-animal-rescue-voluntariado-madrid",
+      "nombre": "Fundación Animal Rescue",
+      "titulo": "Campañas de adopción y apoyo en el refugio",
+      "localidad": "Madrid",
+      "causas": [
+        "animales"
+      ],
+      "resumen": "Participa en campañas de adopción en la calle, ferias y actividades en un refugio a las afueras de Madrid.",
+      "entidad": "Fundación de rescate y adopción de animales.",
+      "horario": "Mínimo 3 turnos al mes, de al menos 4 horas cada uno.",
+      "dias": [
+        "flexible"
+      ],
+      "experiencia": "Algunas actividades piden una formación previa que imparte la fundación.",
+      "sinExperiencia": false,
+      "compromiso": "Habitual: si no puedes cumplir los turnos, te pueden dar de baja.",
+      "puntual": false,
+      "edadMinima": 18,
+      "requisitos": "Ser mayor de edad y rellenar su formulario.",
+      "enlaces": [
+        {
+          "texto": "Ver cómo apuntarme",
+          "url": "https://fundacionanimalrescue.org/hazte-voluntario/",
+          "principal": true
+        }
+      ],
+      "fuente": "Información pública de la web de la Fundación Animal Rescue."
     }
   ]
 }
