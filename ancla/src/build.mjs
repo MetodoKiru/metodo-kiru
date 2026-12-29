@@ -224,6 +224,12 @@ ${PREGUNTAS.map(([p, r]) => `<details><summary>${esc(p)}</summary><p>${esc(r)}</
   });
 }
 
+// Compartir sin rastreadores: enlace directo a WhatsApp.
+function compartir(f) {
+  const texto = `Mira este voluntariado: ${f.titulo} (${f.nombre}, ${f.localidad}). ${SITE}/oportunidades/${f.slug}`;
+  return `<p style="margin-bottom:18px"><a class="boton borde" href="https://wa.me/?text=${encodeURIComponent(texto)}" target="_blank" rel="noopener">Enviar a un amigo por WhatsApp</a></p>`;
+}
+
 function detalle(f, fichas) {
   const m = migas([['/', 'Inicio'], ['/causas/' + f.causas[0], causaPorSlug[f.causas[0]].nombre], ['/oportunidades/' + f.slug, f.titulo]]);
   const principal = f.enlaces.find(e => e.principal) || f.enlaces[0];
@@ -241,6 +247,7 @@ ${etiquetas(f)}
 <h1>${esc(f.titulo)}</h1>
 <p class="entidad">${esc(f.nombre)} · ${esc(f.localidad)}</p>
 <p class="res">${esc(f.resumen)}</p>
+${compartir(f)}
 ${f.estado === 'completa' ? `<p class="nota">${esc(f.estadoTexto || 'Plazas completas por ahora.')}</p>` : ''}
 <dl class="hechos">${filas.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
 ${f.entidad ? `<p><strong>Sobre la entidad.</strong> ${esc(f.entidad)}</p>` : ''}
@@ -305,7 +312,7 @@ function indiceGuias() {
   const cuerpo = `${m.html}<section class="seccion"><div class="envoltura"><h1>Guías de voluntariado</h1>
 <p style="margin:12px 0 22px;font-size:18px">Lo que necesitas saber antes de empezar, en corto.</p>
 <div class="lista">${GUIAS.map(g => `<a class="ficha" href="/guias/${g.slug}"><h3>${esc(g.h1)}</h3><p class="res" style="margin-top:8px">${esc(g.descripcion)}</p><span class="ver">Leer</span></a>`).join('')}</div></div></section>`;
-  return pagina({ ruta: '/guias', titulo: 'Guías de voluntariado para jóvenes | Ancla', descripcion: 'Guías cortas para jóvenes: voluntariado con menos de 18, sin experiencia y certificado de horas.', cuerpo, jsonld: [m.ld] });
+  return pagina({ ruta: '/guias', titulo: 'Guías de voluntariado para jóvenes | Ancla', descripcion: 'Guías cortas para jóvenes: créditos en la universidad, fin de semana, menos de 18, sin experiencia y certificado de horas.', cuerpo, jsonld: [m.ld] });
 }
 
 function entidades() {
