@@ -12,7 +12,7 @@ const path = require("path");
 const { chromium } = require("playwright");
 
 const ROOT = path.resolve(__dirname, "..");
-const PAGES = ["index", "programas", "tarifas", "descuentos", "equipo", "testimonios", "faq", "voluntariado", "trabaja-con-nosotros", "condiciones"];
+const PAGES = ["index", "programas", "tarifas", "descuentos", "equipo", "testimonios", "faq", "trabaja-con-nosotros", "condiciones"];
 
 // ---------- Valores comerciales vigentes (NO cambiar sin autorización) ----------
 const PRECIOS = {
@@ -27,7 +27,6 @@ const TRAMOS = { 1: 0, 3: 0.05, 6: 0.10, 10: 0.15 };
 const WHATSAPP = "https://wa.me/34651382833";
 const CAMPUS = "https://campus.metodokiru.es/";
 const FORM_MENTORES = "https://forms.gle/Yh8Yrp8bvanPEbjY7";
-const FORM_ENTIDADES = "https://form.jotform.com/262994875550069";
 const HOJA_EQUIPO = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTQ-tT6GsDSnTJTE_ZYwLA9aV8hHO3mXMWmfm30Cuesp4AZASTNnwobgowbpdTUq7r6OfvB5N0N_bCm/pub?gid=70570631&single=true&output=csv";
 const HOJA_OPINIONES = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT9fcG5Gis_dfePaGpGKt2O39dQhKISsUhEy0lMpV5Xd_FuMrYeavfqoXf-_HVDYgq4W2G2KbZzePmL/pub?gid=625830375&single=true&output=csv";
 
@@ -79,7 +78,6 @@ function servidor() {
   ok(script.includes(HOJA_EQUIPO), "script.js conserva la hoja de Equipo");
   ok(script.includes(HOJA_OPINIONES), "script.js conserva la hoja de Opiniones");
   ok(src["trabaja-con-nosotros"].includes(FORM_MENTORES), "Trabaja con nosotros conserva el formulario de mentores");
-  ok(src.voluntariado.includes(FORM_ENTIDADES), "Voluntariado conserva el formulario de entidades");
   ok(/async function kiruTeam\(/.test(script) && src.equipo.includes('id="team-grid"'), "Equipo conserva #team-grid y la lectura de la hoja");
   ok(src.testimonios.includes('id="reviews-grid"'), "Opiniones conserva #reviews-grid");
   for (const n of PAGES) {
@@ -94,6 +92,8 @@ function servidor() {
   ok(/48 horas/.test(src.condiciones) && /48 horas/.test(src.faq), "Condiciones y FAQ recogen el aviso de 48 horas");
   const vercel = JSON.parse(fs.readFileSync(path.join(ROOT, "vercel.json"), "utf8"));
   ok(vercel.cleanUrls === true && vercel.redirects.length >= 8, "vercel.json conserva cleanUrls y las redirecciones antiguas");
+
+  ok(["/voluntariado", "/voluntariado.html"].every(s => vercel.redirects.some(x => x.source === s && x.destination === "https://ancla.metodokiru.es/")), "/voluntariado redirige a Ancla");
 
   console.log("Tarifas");
   {
