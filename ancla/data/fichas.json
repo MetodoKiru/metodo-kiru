@@ -26,7 +26,7 @@
       "actualizada": "2026-11-17"
     },
     {
-      "slug": "apama-ocio-inclusivo-alcobendas",
+      "slug": "apama-ocio-inclusivo-alcobendas", "sinAcuerdo": true,
       "nombre": "APAMA",
       "titulo": "Servicio de ocio inclusivo los viernes",
       "localidad": "Alcobendas",
@@ -49,7 +49,7 @@
       "actualizada": "2026-10-26"
     },
     {
-      "slug": "casa-ronald-mcdonald-madrid",
+      "slug": "casa-ronald-mcdonald-madrid", "sinAcuerdo": true,
       "nombre": "Fundación Infantil Ronald McDonald",
       "titulo": "Acompañar a familias con hijos hospitalizados",
       "localidad": "Madrid",
@@ -100,7 +100,7 @@
       "daCertificado": false,
       "estado": "abierta",
       "actualizada": "2026-12-29",
-      "slug": "banco-de-alimentos-madrid-voluntariado-ocasional",
+      "slug": "banco-de-alimentos-madrid-voluntariado-ocasional", "sinAcuerdo": true,
       "nombre": "Banco de Alimentos de Madrid",
       "titulo": "Voluntariado ocasional en turnos de 4 horas",
       "localidad": "Madrid",
@@ -139,7 +139,7 @@
       "daCertificado": false,
       "estado": "abierta",
       "actualizada": "2026-12-29",
-      "slug": "grandes-amigos-acompanamiento-personas-mayores",
+      "slug": "grandes-amigos-acompanamiento-personas-mayores", "sinAcuerdo": true,
       "nombre": "Grandes Amigos",
       "titulo": "Acompañar a una persona mayor que está sola",
       "localidad": "Madrid",
@@ -172,7 +172,7 @@
       "daCertificado": false,
       "estado": "abierta",
       "actualizada": "2026-12-29",
-      "slug": "anaa-voluntariado-protectora-animales-madrid",
+      "slug": "anaa-voluntariado-protectora-animales-madrid", "sinAcuerdo": true,
       "nombre": "ANAA",
       "titulo": "Ayudar en una protectora de animales",
       "localidad": "Madrid",
@@ -206,7 +206,7 @@
       "daCertificado": false,
       "estado": "abierta",
       "actualizada": "2026-12-29",
-      "slug": "fundacion-animal-rescue-voluntariado-madrid",
+      "slug": "fundacion-animal-rescue-voluntariado-madrid", "sinAcuerdo": true,
       "nombre": "Fundación Animal Rescue",
       "titulo": "Campañas de adopción y apoyo en el refugio",
       "localidad": "Madrid",
