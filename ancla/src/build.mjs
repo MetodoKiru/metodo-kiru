@@ -244,13 +244,15 @@ ${etiquetas(f)}
 ${f.estado === 'completa' ? `<p class="nota">${esc(f.estadoTexto || 'Plazas completas por ahora.')}</p>` : ''}
 <dl class="hechos">${filas.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
 ${f.entidad ? `<p><strong>Sobre la entidad.</strong> ${esc(f.entidad)}</p>` : ''}
+${f.sinAcuerdo ? '<p class="nota"><strong>Ancla no tiene acuerdo ni colaboración con esta entidad.</strong> Es información pública que recopilamos para ayudarte a encontrarla: la inscripción se hace directamente con ella. Si la representas y quieres corregir o quitar la ficha, <a href="/privacidad">pídelo aquí</a> y lo hacemos.</p>' : ''}
 <p class="nota">${esc(f.fuente)} Confirma plazas, horario y requisitos con la entidad antes de comprometerte.</p>
 ${menor}
 ${parecidas.length ? `<h2 style="margin-top:28px">Parecidas</h2><div class="lista">${parecidas.map(tarjeta).join('')}</div>` : ''}
 </div></article>
 ${principal ? `<div class="fijo"><div class="envoltura"><a class="boton principal" href="${esc(principal.url)}" target="_blank" rel="noopener">${esc(principal.texto)}</a>${resto.map(e => `<a class="boton borde" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.texto)}</a>`).join('')}</div></div>` : ''}`;
   const ld = [m.ld];
-  if (f.estado !== 'completa') {
+  // Sin acuerdo no se marca como oferta propia para Google (JobPosting).
+  if (f.estado !== 'completa' && !f.sinAcuerdo) {
     const web = (f.enlaces.find(e => !e.principal) || f.enlaces[0] || {}).url;
     ld.push({
       '@context': 'https://schema.org', '@type': 'JobPosting',
@@ -344,7 +346,7 @@ function privacidad() {
 <p><strong>Quien busca voluntariado.</strong> Esta web no usa cookies, no tiene analítica y no te pide datos. La portada consulta la hoja de Google de Ancla para mostrar las fichas recién publicadas. Al pulsar un botón de una ficha sales a la web de la entidad, que tiene su propia política.</p>
 <p><strong>Entidades.</strong> El formulario para publicar una oportunidad está en Jotform y las respuestas se guardan en una hoja de Google. El correo y la persona de contacto se usan solo para verificar la ficha; no se publican ni se ceden. Podéis pedir que se borren en cualquier momento.</p>
 <p><strong>Menores.</strong> Ancla no recoge datos de menores de edad.</p>
-<p><strong>Responsable.</strong> María Sofía Muñoz Torres, Pozuelo de Alarcón (Madrid). Para ejercer vuestros derechos de acceso, rectificación o supresión, ${contacto}.</p>
+<p><strong>Responsable.</strong> María Sofía Muñoz Torres, Pozuelo de Alarcón (Madrid). Para ejercer vuestros derechos de acceso, rectificación o supresión, o para corregir o quitar una ficha, ${contacto}.</p>
 <p>Actualizado el 29 de diciembre de 2026.</p>
 </div></section>`;
   return pagina({ ruta: '/privacidad', titulo: 'Privacidad | Ancla', descripcion: 'Cómo trata Ancla los datos: sin cookies, sin registro y sin datos de menores.', cuerpo });
