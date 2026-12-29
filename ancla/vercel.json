@@ -1,0 +1,17 @@
+{
+  "framework": null,
+  "buildCommand": "node src/build.mjs",
+  "outputDirectory": "public",
+  "installCommand": "echo sin dependencias",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
+}
