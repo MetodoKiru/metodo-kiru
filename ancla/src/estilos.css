@@ -108,3 +108,10 @@ details ul{padding-left:20px}
 .ficha:hover,.causa:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(23,72,79,.14)}
 .boton:hover{transform:translateY(-2px)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.oculto{opacity:1;transform:none}}
+.intro{font-size:18px;max-width:640px;margin:12px 0 22px}
+[hidden]{display:none!important}
+.test fieldset{border:0;max-width:640px}
+.test legend{font-size:clamp(22px,4.6vw,30px);font-weight:750;color:var(--tinta);margin-bottom:14px}
+.opciones{display:grid;gap:10px;animation:sube .35s ease both}
+.opciones button{min-height:56px;text-align:left;padding:14px 18px;border:1.5px solid var(--linea);border-radius:var(--r);background:#fff;font:700 17px system-ui,sans-serif;color:var(--tinta);cursor:pointer}
+.opciones button:hover,.opciones button:focus-visible{border-color:var(--marca);background:var(--suave)}

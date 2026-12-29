@@ -63,7 +63,7 @@ async function cargarFichas() {
 // Los bloques entran al hacer scroll. Sin JavaScript todo se ve igual.
 const REVELAR = `if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('oculto');o.unobserve(e.target)}})},{rootMargin:'0px 0px -40px'});document.querySelectorAll('.seccion h2,.ficha,.causa,.paso,.cta,details').forEach(function(x){if(x.getBoundingClientRect().top>innerHeight){x.classList.add('revela','oculto');o.observe(x)}})}`;
 
-const MENU = [['/', 'Oportunidades'], ['/causas', 'Causas'], ['/guias', 'Guías'], ['/entidades', 'Para entidades']];
+const MENU = [['/', 'Oportunidades'], ['/test', 'Test'], ['/causas', 'Causas'], ['/guias', 'Guías'], ['/entidades', 'Para entidades']];
 
 function pagina({ ruta, titulo, descripcion, cuerpo, jsonld = [], indexar = true, script = '' }) {
   const url = SITE + (ruta === '/' ? '/' : ruta);
@@ -139,7 +139,9 @@ function tarjeta(f) {
     `data-finde="${f.dias.includes('findesemana') ? 1 : 0}"`,
     `data-cert="${f.daCertificado ? 1 : 0}"`,
     `data-menores="${f.edadMinima && f.edadMinima < 18 ? 1 : 0}"`,
-    `data-puntual="${f.puntual ? 1 : 0}"`
+    `data-puntual="${f.puntual ? 1 : 0}"`,
+    `data-edad="${f.edadMinima || ''}"`,
+    `data-dias="${f.dias.join(' ')}"`
   ].join(' ');
   return `<a class="ficha" href="/oportunidades/${f.slug}" ${data}>
 <h3>${esc(f.titulo)}</h3>
@@ -186,7 +188,7 @@ function inicio(fichas) {
 <h1 class="sube">Voluntariado para jóvenes en Madrid</h1>
 <p class="gira" aria-label="Ayuda cerca de casa, en fin de semana, sin experiencia o a tu ritmo"><span aria-hidden="true">Ayuda cerca de casa</span><span aria-hidden="true">Ayuda en fin de semana</span><span aria-hidden="true">Ayuda sin experiencia</span><span aria-hidden="true">Ayuda a tu ritmo</span><span aria-hidden="true">Ayuda y aprende</span><span aria-hidden="true">Ayuda cerca de casa</span></p>
 <p class="sub">Encuentra dónde ayudar cerca de ti, con tu horario y aunque no tengas experiencia. Gratis y sin registrarte.</p>
-<div class="botones"><a class="boton principal" href="#oportunidades">Ver oportunidades</a><a class="boton claro" href="/entidades">Soy una entidad</a></div>
+<div class="botones"><a class="boton principal" href="/test">Haz el test: 3 preguntas</a><a class="boton claro" href="#oportunidades">Ver oportunidades</a></div>
 <div class="datos"><div><strong>${abiertas}</strong>abiertas ahora</div><div><strong>${causas.length}</strong>causas</div><div><strong>0 €</strong>siempre</div></div>
 </div></section>
 <div class="cinta" aria-hidden="true"><div>${CINTA}${CINTA}</div></div>
@@ -222,6 +224,37 @@ ${PREGUNTAS.map(([p, r]) => `<details><summary>${esc(p)}</summary><p>${esc(r)}</
       { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: fichas.map((f, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/oportunidades/${f.slug}`, name: f.titulo + ' · ' + f.nombre })) }
     ]
   });
+}
+
+// Test de 3 preguntas. Todo se calcula en el navegador: no se envía ni se guarda nada.
+// La edad nunca se relaja; si no hay coincidencia exacta, se relaja causa y horario.
+const TEST_JS = `(function(){var f=document.getElementById('test'),r=document.getElementById('resultado'),t=document.getElementById('res-titulo'),pasos=[].slice.call(f.querySelectorAll('fieldset')),num=document.getElementById('paso-num'),resp={},i=0;var cards=[].slice.call(r.querySelectorAll('.ficha'));f.hidden=false;document.getElementById('sin-js').hidden=true;function ver(){pasos.forEach(function(p,k){p.hidden=k!==i});num.textContent='Pregunta '+(i+1)+' de '+pasos.length}function edadOk(c){var e=+c.dataset.edad;return resp.edad==='18'||(e>0&&e<=+resp.edad)}function causaOk(c){return !resp.causa||c.dataset.causas.split(' ').indexOf(resp.causa)>-1}function diaOk(c){var d=c.dataset.dias.split(' ');if(!resp.dia||d.indexOf('flexible')>-1)return true;return resp.dia==='finde'?d.indexOf('findesemana')>-1:(d.indexOf('entresemana')>-1||d.indexOf('viernes')>-1)}function fin(){var pos=cards.filter(edadOk),ex=pos.filter(function(c){return causaOk(c)&&diaOk(c)}),m=ex.length?ex:(pos.length?pos:cards.filter(function(c){return !c.dataset.edad})).slice().sort(function(a,b){return (causaOk(b)*2+diaOk(b))-(causaOk(a)*2+diaOk(a))}).slice(0,3);cards.forEach(function(c){c.hidden=m.indexOf(c)<0});m.forEach(function(c){c.parentNode.appendChild(c)});t.textContent=ex.length?(ex.length===1?'Este te encaja':'Estos '+ex.length+' te encajan'):pos.length?'No hay uno exacto, pero mira estos':m.length?'Ninguno confirma tu edad: pregúntala en estos':'Todavía no tenemos ninguno para tu edad';document.getElementById('nada').hidden=m.length>0;f.hidden=true;r.hidden=false;t.focus()}f.addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;resp[pasos[i].dataset.q]=b.dataset.v;i++;if(i<pasos.length){ver();pasos[i].querySelector('button').focus()}else fin()});document.getElementById('repetir').addEventListener('click',function(){i=0;resp={};r.hidden=true;f.hidden=false;ver()});ver()})();`;
+
+function paginaTest(fichas) {
+  const abiertas = fichas.filter(f => f.estado !== 'completa');
+  const causas = CAUSAS.filter(c => abiertas.some(f => f.causas.includes(c.slug)));
+  const pregunta = (q, titulo, opciones) => `<fieldset data-q="${q}" hidden><legend>${titulo}</legend><div class="opciones">${opciones.map(([v, t]) => `<button type="button" data-v="${v}">${esc(t)}</button>`).join('')}</div></fieldset>`;
+  const m = migas([['/', 'Inicio'], ['/test', 'Test']]);
+  const wa = 'https://wa.me/?text=' + encodeURIComponent(`He hecho este test para encontrar voluntariado en Madrid. ¿Cuál te sale? ${SITE}/test`);
+  const cuerpo = `${m.html}<section class="seccion"><div class="envoltura">
+<h1>¿Qué voluntariado te pega?</h1>
+<p class="intro">Tres preguntas y te enseñamos dónde puedes apuntarte. Tus respuestas no se envían ni se guardan.</p>
+<p id="sin-js">El test necesita JavaScript. Puedes ver <a href="/#oportunidades">todas las oportunidades</a>.</p>
+<div id="test" class="test" hidden>
+<p class="cuenta" id="paso-num" aria-live="polite"></p>
+${pregunta('edad', '¿Cuántos años tienes?', [['15', 'Menos de 16'], ['16', '16 o 17'], ['18', '18 o más']])}
+${pregunta('causa', '¿Con qué te gustaría ayudar?', [...causas.map(c => [c.slug, c.nombre]), ['', 'Me da igual']])}
+${pregunta('dia', '¿Cuándo puedes?', [['finde', 'Fines de semana'], ['semana', 'Entre semana'], ['', 'Me da igual']])}
+</div>
+<div id="resultado" hidden>
+<h2 id="res-titulo" tabindex="-1"></h2>
+<p id="nada" hidden style="margin-bottom:14px">Lee <a href="/guias/voluntariado-menores-de-18-madrid">qué opciones tienes si eres menor</a>.</p>
+<div class="lista">${abiertas.map(tarjeta).join('\n')}</div>
+<div class="botones" style="margin-top:20px"><a class="boton principal" href="${wa}" target="_blank" rel="noopener">Retar a un amigo por WhatsApp</a><button class="boton borde" type="button" id="repetir">Repetir el test</button></div>
+<p class="nota">Confirma plazas, edad y horario con la entidad antes de comprometerte.</p>
+</div>
+</div></section>`;
+  return pagina({ ruta: '/test', titulo: 'Test: ¿qué voluntariado te pega? | Ancla', descripcion: 'Responde 3 preguntas y descubre qué voluntariado en Madrid encaja con tu edad, lo que te importa y tu horario.', cuerpo, script: TEST_JS, jsonld: [m.ld] });
 }
 
 // Compartir sin rastreadores: enlace directo a WhatsApp.
@@ -384,6 +417,7 @@ async function main() {
 
   pon('/', inicio(fichas), '1.0');
   fichas.forEach(f => pon('/oportunidades/' + f.slug, detalle(f, fichas), f.estado === 'completa' ? '0.4' : '0.8'));
+  pon('/test', paginaTest(fichas), '0.9');
   pon('/causas', indiceCausas(fichas), '0.7');
   CAUSAS.filter(c => fichas.some(f => f.causas.includes(c.slug))).forEach(c => pon('/causas/' + c.slug, paginaCausa(c, fichas), '0.8'));
   pon('/guias', indiceGuias(), '0.6');
@@ -396,7 +430,7 @@ async function main() {
   fs.writeFileSync(path.join(SALIDA, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([r, p]) => `  <url><loc>${SITE}${r === '/' ? '/' : r}</loc><lastmod>${HOY}</lastmod><priority>${p}</priority></url>`).join('\n')}\n</urlset>\n`);
   fs.writeFileSync(path.join(SALIDA, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
   fs.writeFileSync(path.join(SALIDA, INDEXNOW_KEY + '.txt'), INDEXNOW_KEY);
-  fs.writeFileSync(path.join(SALIDA, 'llms.txt'), `# Ancla\n\n> Directorio gratuito de voluntariado para jóvenes en Madrid. Cada ficha indica horario, edad mínima, requisitos y si la entidad da certificado de horas.\n\n## Oportunidades\n${fichas.map(f => `- [${f.titulo} · ${f.nombre} (${f.localidad})](${SITE}/oportunidades/${f.slug})${f.estado === 'completa' ? ' (plazas completas)' : ''}`).join('\n')}\n\n## Guías\n${GUIAS.map(g => `- [${g.h1}](${SITE}/guias/${g.slug})`).join('\n')}\n\n## Entidades\n- [Publicar voluntariado gratis](${SITE}/entidades)\n`);
+  fs.writeFileSync(path.join(SALIDA, 'llms.txt'), `# Ancla\n\n> Directorio gratuito de voluntariado para jóvenes en Madrid. Cada ficha indica horario, edad mínima, requisitos y si la entidad da certificado de horas.\n\n## Oportunidades\n${fichas.map(f => `- [${f.titulo} · ${f.nombre} (${f.localidad})](${SITE}/oportunidades/${f.slug})${f.estado === 'completa' ? ' (plazas completas)' : ''}`).join('\n')}\n\n## Guías\n${GUIAS.map(g => `- [${g.h1}](${SITE}/guias/${g.slug})`).join('\n')}\n\n## Test\n- [¿Qué voluntariado te pega? Tres preguntas](${SITE}/test)\n\n## Entidades\n- [Publicar voluntariado gratis](${SITE}/entidades)\n`);
   console.log(`Ancla: ${fichas.length} fichas, ${urls.length} páginas en public/`);
 
   // Aviso a Bing y otros buscadores (IndexNow) solo en producción.
