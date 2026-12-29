@@ -40,6 +40,16 @@
       "source": "/descrubrirmetodología.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/kitkiru",
+      "destination": "https://kit.metodokiru.es",
+      "permanent": true
+    },
+    {
+      "source": "/kitkiru/:path*",
+      "destination": "https://kit.metodokiru.es/:path*",
+      "permanent": true
     }
   ]
 }
