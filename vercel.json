@@ -50,6 +50,11 @@
       "source": "/kitkiru/:path*",
       "destination": "https://kit.metodokiru.es/:path*",
       "permanent": true
+    },
+    {
+      "source": "/ancla/:path*",
+      "destination": "https://ancla.metodokiru.es",
+      "permanent": false
     }
   ]
 }
