@@ -263,6 +263,14 @@ function compartir(f) {
   return `<p style="margin-bottom:18px"><a class="boton borde" href="https://wa.me/?text=${encodeURIComponent(texto)}" target="_blank" rel="noopener">Enviar a un amigo por WhatsApp</a></p>`;
 }
 
+// Mensaje de presentación para copiar. No se envía nada desde Ancla.
+function mensaje(f) {
+  if (f.estado === 'completa') return '';
+  const texto = `Hola, me llamo ___ y tengo ___ años. He visto en Ancla vuestro voluntariado «${f.titulo}» y me gustaría participar. Puedo ir ___ (días y horas). ¿Aceptáis voluntarios de mi edad? ¿Cuáles son los siguientes pasos? Gracias.`;
+  return `<details><summary>¿No sabes qué escribirles? Copia este mensaje</summary><p id="msg">${esc(texto)}</p><p style="margin-top:12px"><button class="boton borde" type="button" id="copiar">Copiar mensaje</button> <span id="copiado" role="status"></span></p><p class="cuenta">Rellena los huecos antes de enviarlo.</p></details>`;
+}
+const COPIAR_JS = `(function(){var b=document.getElementById('copiar');if(!b)return;var s=document.getElementById('copiado');b.addEventListener('click',function(){var p=document.getElementById('msg');function mano(){var r=document.createRange();r.selectNodeContents(p);var g=getSelection();g.removeAllRanges();g.addRange(r);s.textContent='Texto seleccionado: cópialo'}if(!navigator.clipboard)return mano();navigator.clipboard.writeText(p.textContent).then(function(){s.textContent='Copiado'},mano)})})();`;
+
 function detalle(f, fichas) {
   const m = migas([['/', 'Inicio'], ['/causas/' + f.causas[0], causaPorSlug[f.causas[0]].nombre], ['/oportunidades/' + f.slug, f.titulo]]);
   const principal = f.enlaces.find(e => e.principal) || f.enlaces[0];
@@ -286,6 +294,7 @@ ${f.estado === 'completa' ? `<p class="nota">${esc(f.estadoTexto || 'Plazas comp
 ${f.entidad ? `<p><strong>Sobre la entidad.</strong> ${esc(f.entidad)}</p>` : ''}
 ${f.sinAcuerdo ? '<p class="nota"><strong>Ancla no tiene acuerdo ni colaboración con esta entidad.</strong> Es información pública que recopilamos para ayudarte a encontrarla: la inscripción se hace directamente con ella. Si la representas y quieres corregir o quitar la ficha, <a href="/privacidad">pídelo aquí</a> y lo hacemos.</p>' : ''}
 <p class="nota">${esc(f.fuente)} Confirma plazas, horario y requisitos con la entidad antes de comprometerte.</p>
+${mensaje(f)}
 ${menor}
 ${parecidas.length ? `<h2 style="margin-top:28px">Parecidas</h2><div class="lista">${parecidas.map(tarjeta).join('')}</div>` : ''}
 </div></article>
@@ -306,7 +315,7 @@ ${principal ? `<div class="fijo"><div class="envoltura"><a class="boton principa
     ruta: '/oportunidades/' + f.slug,
     titulo: `${f.titulo} en ${f.localidad} · ${f.nombre} | Ancla`.slice(0, 95),
     descripcion: (`Voluntariado ${f.sinExperiencia ? 'sin experiencia ' : ''}en ${f.localidad} con ${f.nombre}. ` + f.resumen).slice(0, 158),
-    cuerpo, jsonld: ld
+    cuerpo, jsonld: ld, script: COPIAR_JS
   });
 }
 
