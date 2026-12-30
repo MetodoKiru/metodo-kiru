@@ -309,6 +309,47 @@
         }
       ],
       "fuente": "Información pública de la web de Solidarios."
+    },
+    {
+      "slug": "hallate-voluntariado-menores-madrid",
+      "sinAcuerdo": true,
+      "nombre": "Hállate",
+      "titulo": "Voluntariado para jóvenes de 14 a 18 años",
+      "localidad": "Madrid",
+      "causas": [
+        "inclusion-social",
+        "educacion"
+      ],
+      "resumen": "Voluntariado pensado para menores: programas continuos, actividades sueltas en fin de semana y campamentos urbanos de verano.",
+      "entidad": "Empresa social de Madrid que organiza voluntariado para jóvenes en edad escolar junto con entidades sociales.",
+      "horario": "Programas semanales, quincenales o mensuales; actividades puntuales sobre todo en fin de semana; en verano, mañanas entre semana.",
+      "dias": [
+        "findesemana",
+        "entresemana",
+        "flexible"
+      ],
+      "experiencia": "Te hacen una entrevista y te proponen actividades según tus intereses, horario y edad.",
+      "sinExperiencia": false,
+      "compromiso": "El programa continuo pide al menos tres meses. Las actividades puntuales, no.",
+      "puntual": true,
+      "edadMinima": 14,
+      "requisitos": "Tener entre 14 y 18 años. Su web no dice si tiene coste ni qué autorización pide a tu familia: pregúntalo antes de apuntarte.",
+      "certificado": "Por confirmar con la entidad.",
+      "daCertificado": false,
+      "enlaces": [
+        {
+          "texto": "Preguntar cómo apuntarme",
+          "url": "https://hallate.es/contacto/",
+          "principal": true
+        },
+        {
+          "texto": "Ver sus voluntariados",
+          "url": "https://hallate.es/tipos-voluntariado/"
+        }
+      ],
+      "estado": "abierta",
+      "fuente": "Información pública de la web de Hállate.",
+      "actualizada": "2026-12-30"
     }
   ]
 }
