@@ -341,9 +341,16 @@ function indiceCausas(fichas) {
   return pagina({ ruta: '/causas', titulo: 'Voluntariado por causas en Madrid | Ancla', descripcion: 'Voluntariado en Madrid por causas: discapacidad, infancia, salud y más. Elige la tuya.', cuerpo, jsonld: [m.ld] });
 }
 
-function paginaGuia(g) {
+// Lista al día de las fichas que confirman que admiten menores.
+function paraMenores(fichas) {
+  const m = fichas.filter(f => f.estado !== 'completa' && f.edadMinima && f.edadMinima < 18).sort((a, b) => a.edadMinima - b.edadMinima);
+  return m.length ? `<h2>Dónde apuntarte ahora</h2><ul>${m.map(f => `<li><a href="/oportunidades/${f.slug}">${esc(f.nombre)}: ${esc(f.titulo)}</a> (desde los ${f.edadMinima} años)</li>`).join('')}</ul>` : '';
+}
+
+function paginaGuia(g, fichas) {
   const m = migas([['/', 'Inicio'], ['/guias', 'Guías'], ['/guias/' + g.slug, g.corto]]);
   const cuerpo = `${m.html}<article class="seccion"><div class="envoltura texto"><h1>${esc(g.h1)}</h1>${g.html}
+${g.slug === 'voluntariado-menores-de-18-madrid' ? paraMenores(fichas) : ''}
 <div class="cta" style="margin-top:28px"><div><h2>Busca tu voluntariado</h2><p>Oportunidades en Madrid con horario, edad mínima y requisitos claros.</p></div><a class="boton" href="/#oportunidades">Ver oportunidades</a></div></div></article>`;
   const ld = [m.ld, { '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.descripcion, inLanguage: 'es-ES', dateModified: g.fecha, datePublished: g.fecha, author: { '@type': 'Organization', name: 'Ancla' }, mainEntityOfPage: SITE + '/guias/' + g.slug }];
   return pagina({ ruta: '/guias/' + g.slug, titulo: g.titulo, descripcion: g.descripcion, cuerpo, jsonld: ld });
@@ -430,7 +437,7 @@ async function main() {
   pon('/causas', indiceCausas(fichas), '0.7');
   CAUSAS.filter(c => fichas.some(f => f.causas.includes(c.slug))).forEach(c => pon('/causas/' + c.slug, paginaCausa(c, fichas), '0.8'));
   pon('/guias', indiceGuias(), '0.6');
-  GUIAS.forEach(g => pon('/guias/' + g.slug, paginaGuia(g), '0.7'));
+  GUIAS.forEach(g => pon('/guias/' + g.slug, paginaGuia(g, fichas), '0.7'));
   pon('/entidades', entidades(), '0.6');
   pon('/sobre', sobre(), '0.3');
   pon('/privacidad', privacidad(), '0.2');
