@@ -110,6 +110,7 @@ ${cuerpo}
 <div><a href="/causas">Causas</a><a href="/guias">Guías</a><a href="/entidades">Para entidades</a><a href="/sobre">Sobre Ancla</a><a href="/privacidad">Privacidad</a></div>
 </div></footer>
 <script>document.querySelector('.menu-btn').addEventListener('click',function(){var m=document.getElementById('menu');var a=m.classList.toggle('abierto');this.setAttribute('aria-expanded',a)});${REVELAR}${script}</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>`;
 }
@@ -407,11 +408,11 @@ function sobre() {
 function privacidad() {
   const contacto = CONTACTO ? `escribid a <a href="mailto:${esc(CONTACTO)}">${esc(CONTACTO)}</a>` : 'usad el formulario de entidades indicando vuestra petición';
   const cuerpo = `<section class="seccion"><div class="envoltura texto"><h1>Privacidad</h1>
-<p><strong>Quien busca voluntariado.</strong> Esta web no usa cookies, no tiene analítica y no te pide datos. La portada consulta la hoja de Google de Ancla para mostrar las fichas recién publicadas. Al pulsar un botón de una ficha sales a la web de la entidad, que tiene su propia política.</p>
+<p><strong>Quien busca voluntariado.</strong> Esta web no usa cookies ni te pide datos. Cuenta las visitas con Vercel Web Analytics, sin cookies: recoge la página vista, la web de la que vienes, el país, el tipo de dispositivo y el navegador, en cifras de conjunto que no sirven para identificarte. La portada consulta la hoja de Google de Ancla para mostrar las fichas recién publicadas. Al pulsar un botón de una ficha sales a la web de la entidad, que tiene su propia política.</p>
 <p><strong>Entidades.</strong> El formulario para publicar una oportunidad está en Jotform y las respuestas se guardan en una hoja de Google. El correo y la persona de contacto se usan solo para verificar la ficha; no se publican ni se ceden. Podéis pedir que se borren en cualquier momento.</p>
 <p><strong>Menores.</strong> Ancla no recoge datos de menores de edad.</p>
 <p><strong>Responsable.</strong> María Sofía Muñoz Torres, Pozuelo de Alarcón (Madrid). Para ejercer vuestros derechos de acceso, rectificación o supresión, o para corregir o quitar una ficha, ${contacto}.</p>
-<p>Actualizado el 29 de diciembre de 2026.</p>
+<p>Actualizado el 1 de enero de 2027.</p>
 </div></section>`;
   return pagina({ ruta: '/privacidad', titulo: 'Privacidad | Ancla', descripcion: 'Cómo trata Ancla los datos: sin cookies, sin registro y sin datos de menores.', cuerpo });
 }
