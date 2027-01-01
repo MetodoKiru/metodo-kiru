@@ -341,16 +341,23 @@ function indiceCausas(fichas) {
   return pagina({ ruta: '/causas', titulo: 'Voluntariado por causas en Madrid | Ancla', descripcion: 'Voluntariado en Madrid por causas: discapacidad, infancia, salud y más. Elige la tuya.', cuerpo, jsonld: [m.ld] });
 }
 
-// Lista al día de las fichas que confirman que admiten menores.
-function paraMenores(fichas) {
-  const m = fichas.filter(f => f.estado !== 'completa' && f.edadMinima && f.edadMinima < 18).sort((a, b) => a.edadMinima - b.edadMinima);
-  return m.length ? `<h2>Dónde apuntarte ahora</h2><ul>${m.map(f => `<li><a href="/oportunidades/${f.slug}">${esc(f.nombre)}: ${esc(f.titulo)}</a> (desde los ${f.edadMinima} años)</li>`).join('')}</ul>` : '';
+// En cada guía, lista al día de las fichas abiertas que confirman lo que la guía promete.
+const EN_GUIA = {
+  'voluntariado-menores-de-18-madrid': f => f.edadMinima && f.edadMinima < 18,
+  'voluntariado-sin-experiencia-madrid': f => f.sinExperiencia,
+  'voluntariado-con-certificado-de-horas': f => f.daCertificado,
+  'voluntariado-fin-de-semana-madrid': f => f.dias.includes('findesemana')
+};
+function dondeApuntarte(g, fichas) {
+  const cumple = EN_GUIA[g.slug];
+  const m = cumple ? fichas.filter(f => f.estado !== 'completa' && cumple(f)).sort((a, b) => (a.edadMinima || 99) - (b.edadMinima || 99)) : [];
+  return m.length ? `<h2>Dónde apuntarte ahora</h2><ul>${m.map(f => `<li><a href="/oportunidades/${f.slug}">${esc(f.nombre)}: ${esc(f.titulo)}</a> (${f.edadMinima ? 'desde los ' + f.edadMinima + ' años' : 'edad por confirmar'})</li>`).join('')}</ul>` : '';
 }
 
 function paginaGuia(g, fichas) {
   const m = migas([['/', 'Inicio'], ['/guias', 'Guías'], ['/guias/' + g.slug, g.corto]]);
   const cuerpo = `${m.html}<article class="seccion"><div class="envoltura texto"><h1>${esc(g.h1)}</h1>${g.html}
-${g.slug === 'voluntariado-menores-de-18-madrid' ? paraMenores(fichas) : ''}
+${dondeApuntarte(g, fichas)}
 <div class="cta" style="margin-top:28px"><div><h2>Busca tu voluntariado</h2><p>Oportunidades en Madrid con horario, edad mínima y requisitos claros.</p></div><a class="boton" href="/#oportunidades">Ver oportunidades</a></div></div></article>`;
   const ld = [m.ld, { '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.descripcion, inLanguage: 'es-ES', dateModified: g.fecha, datePublished: g.fecha, author: { '@type': 'Organization', name: 'Ancla' }, mainEntityOfPage: SITE + '/guias/' + g.slug }];
   return pagina({ ruta: '/guias/' + g.slug, titulo: g.titulo, descripcion: g.descripcion, cuerpo, jsonld: ld });
