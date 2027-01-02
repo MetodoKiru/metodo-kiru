@@ -359,6 +359,7 @@ function paginaGuia(g, fichas) {
   const m = migas([['/', 'Inicio'], ['/guias', 'Guías'], ['/guias/' + g.slug, g.corto]]);
   const cuerpo = `${m.html}<article class="seccion"><div class="envoltura texto"><h1>${esc(g.h1)}</h1>${g.html}
 ${dondeApuntarte(g, fichas)}
+<p style="margin-top:22px"><a class="boton borde" href="https://wa.me/?text=${encodeURIComponent(`${g.h1}: ${SITE}/guias/${g.slug}`)}" target="_blank" rel="noopener">Enviar esta guía por WhatsApp</a></p>
 <div class="cta" style="margin-top:28px"><div><h2>Busca tu voluntariado</h2><p>Oportunidades en Madrid con horario, edad mínima y requisitos claros.</p></div><a class="boton" href="/#oportunidades">Ver oportunidades</a></div></div></article>`;
   const ld = [m.ld, { '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.descripcion, inLanguage: 'es-ES', dateModified: g.fecha, datePublished: g.fecha, author: { '@type': 'Organization', name: 'Ancla' }, mainEntityOfPage: SITE + '/guias/' + g.slug }];
   return pagina({ ruta: '/guias/' + g.slug, titulo: g.titulo, descripcion: g.descripcion, cuerpo, jsonld: ld });
